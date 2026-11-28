@@ -15,6 +15,13 @@ namespace EmployeeManagerApp.Controllers
         }
 
       
+        public async Task<IActionResult> Index()
+        {
+            var employees = await _context.Employees.ToListAsync();
+            return View(employees);
+        }
+
+
 
         // GET: /Employees/Details/5
         public async Task<IActionResult> Details(int? id)

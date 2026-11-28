@@ -8,12 +8,22 @@ namespace EmployeeManagerApp.Models
 
         [Required]
         [Display(Name = "Full Name")]
-        public string Name { get; set; }
+        public string FullName { get; set; }
 
         [Required]
         public string Department { get; set; }
 
         [Range(1, 1000000)]
         public decimal Salary { get; set; }
+
+        public decimal calculateAnnualBonus()
+        {
+            if(Salary < 0)
+            {
+                throw new Exception("Salary cannot be negative");
+            }
+
+            return Salary * 0.10m;
+        }
     }
 }
